@@ -30,9 +30,21 @@ public class ProductService {
         return productRepository.findAll();
     }
 
-    public Product create(Product product){
-        product.setId(null);
-        //null for now. We use DTO's next week so this will disappear naturally
+    public Product create(CreateProductRequest request){
+        if (request.categoryId() == null) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST, "categoryId is required");
+        }
+
+        Category category = categoryRepository
+            .findById(request.categoryId())
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.BAD_REQUEST, "Category does not exist"));
+
+        Product product = new Product();
+        product.setName(request.name());
+        product.setPrice(request.price());
+        product.setCategory(category);
 
         return productRepository.save(product);
     }
