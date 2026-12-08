@@ -57,6 +57,10 @@ public class ProductService {
         return productRepository.findByMinimumPrice(minPrice);
     }
 
+    public List<Product> getByCategoryName(String categoryName) {
+        return productRepository.findByCategoryName(categoryName);
+    }
+
 
 
 }
