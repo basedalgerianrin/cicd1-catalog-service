@@ -40,6 +40,12 @@ public class ProductController {
         return productService.getByMinimumPrice(price);
     }
 
+    @GetMapping("/by-category")
+    public List<Product> getByCategory(
+            @RequestParam("name") String categoryName) {
+        return productService.getByCategoryName(categoryName);
+    }
+
     @GetMapping("/{id}")
     public Product getById(@PathVariable long id){
         return productService.getById(id);
