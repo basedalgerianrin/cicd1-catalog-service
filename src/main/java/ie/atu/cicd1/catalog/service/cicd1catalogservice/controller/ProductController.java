@@ -1,7 +1,9 @@
 package ie.atu.cicd1.catalog.service.cicd1catalogservice.controller;
 
+import ie.atu.cicd1.catalog.service.cicd1catalogservice.dto.CreateProductRequest;
 import ie.atu.cicd1.catalog.service.cicd1catalogservice.model.Product;
 import ie.atu.cicd1.catalog.service.cicd1catalogservice.service.ProductService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 
@@ -27,8 +29,9 @@ public class ProductController {
     }
 
     @PostMapping
-    public Product createProduct(@RequestBody Product product){
-        return productService.create(product);
+    @ResponseStatus(HttpStatus.CREATED)
+    public Product createProduct(@RequestBody CreateProductRequest request){
+        return productService.create(request);
     }
 
     @GetMapping("/min-price")
