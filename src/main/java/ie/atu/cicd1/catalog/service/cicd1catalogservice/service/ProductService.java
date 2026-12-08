@@ -1,7 +1,10 @@
 package ie.atu.cicd1.catalog.service.cicd1catalogservice.service;
 
 
+import ie.atu.cicd1.catalog.service.cicd1catalogservice.dto.CreateProductRequest;
+import ie.atu.cicd1.catalog.service.cicd1catalogservice.model.Category;
 import ie.atu.cicd1.catalog.service.cicd1catalogservice.model.Product;
+import ie.atu.cicd1.catalog.service.cicd1catalogservice.repository.CategoryRepository;
 import ie.atu.cicd1.catalog.service.cicd1catalogservice.repository.ProductRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -15,9 +18,12 @@ import java.util.List;
 public class ProductService {
 
     private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
 
-    public ProductService(ProductRepository repository) {
+    public ProductService(ProductRepository repository,
+                          CategoryRepository categoryRepository) {
         this.productRepository = repository;
+        this.categoryRepository = categoryRepository;
     }
 
     public List<Product> getAll(){
