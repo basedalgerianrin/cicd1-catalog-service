@@ -5,6 +5,7 @@ import ie.atu.cicd1.catalog.service.cicd1catalogservice.service.ProductService;
 import org.springframework.web.bind.annotation.*;
 
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -28,6 +29,12 @@ public class ProductController {
     @PostMapping
     public Product createProduct(@RequestBody Product product){
         return productService.create(product);
+    }
+
+    @GetMapping("/min-price")
+    public List<Product> getByMinimumPrice(
+            @RequestParam("price") BigDecimal price) {
+        return productService.getByMinimumPrice(price);
     }
 
     @GetMapping("/{id}")
